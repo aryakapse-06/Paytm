@@ -1,0 +1,5 @@
+| Method | URL |
+|---|---|
+| POST | http://localhost:3000/api/v1/user/signup |
+| POST | http://localhost:3000/api/v1/user/signin |
+| PUT | http://localhost:3000/api/v1/user/update |

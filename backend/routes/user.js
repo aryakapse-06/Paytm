@@ -30,6 +30,13 @@ router.post("/signup", async (req, res) => {
             lastName
         });
 
+        const balance = Math.floor(Math.random()*10000)+1;
+
+        await Account.create({
+            userId:user._id,
+            balance:balance
+        })
+
         res.status(201).json({
             message: "User created successfully!",
             userId: user._id

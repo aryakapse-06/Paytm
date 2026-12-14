@@ -1,28 +1,29 @@
-const express = require("express");
-const mongoose = require("mongoose");
+
 const path = require("node:path");
+process.loadEnvFile(path.join(__dirname, "..", ".env"));
+const mongoose = require("mongoose");
 
+const express = require("express");
 const app = express();
+
+const userRouter = require("./routes/user");
+
 app.use(express.json());
-app.use("/api/v1/user", require("./routes/user"));
 
-async function connectDB() {
-  if (!process.env.MONGODB_URI || !process.env.JWT_SECRET) {
-    process.loadEnvFile(path.join(__dirname, "..", ".env"));
-  }
-  await mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 10000 });
-  console.log("Connected to MongoDB");
+// User routes
+app.use("/api/v1/user", userRouter);
+
+async function start() {
+    await mongoose.connect(process.env.MONGODB_URI, {
+        serverSelectionTimeoutMS: 10000
+    });
+    console.log("MongoDB connected");
+    app.listen(3000, () => {
+        console.log("Server running on port 3000");
+    });
 }
 
-if (require.main === module) {
-  connectDB().then(() => {
-    const port = process.env.PORT || 3000;
-    app.listen(port, () => console.log(`Backend listening on port ${port}`));
-  }).catch(error => {
-    console.error("Backend startup failed", error.name, error.code);
+start().catch(error => {
+    console.error("Startup failed", error.name, error.code);
     process.exitCode = 1;
-  });
-}
-
-module.exports = { app, connectDB };
-
+});

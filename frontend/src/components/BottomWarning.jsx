@@ -1,18 +1,6 @@
-import {link} from "react-router-dom"
+import PropTypes from 'prop-types'
 
-export function BottomWarning({label , buttonText , to}){
-    return(
-        <div className="py-2 text-sm flex justify-center">
-            <div>
-                {label}
-            </div>
-
-            <Link
-                className="pointer underline pl-1 cursor-pointer"
-                to={to}
-            >
-                {buttonText}
-            </Link>
-        </div>
-    )
+export function BottomWarning({ label, buttonText, onClick }) {
+  return <p className="switch">{label} <button type="button" className="link" onClick={onClick}>{buttonText}</button></p>
 }
+BottomWarning.propTypes = { label: PropTypes.string, buttonText: PropTypes.string, onClick: PropTypes.func }

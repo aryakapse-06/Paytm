@@ -1,10 +1,6 @@
-export function Button({label, onClick}){
-    return(
-        <button onClick={onClick}
-            type="button"
-            className="w-full text-white bg-black rounded-md py-2">
-                {label}
+import PropTypes from 'prop-types'
 
-        </button>
-    )
+export function Button({ label, disabled }) {
+  return <button className="primary" type="submit" disabled={disabled}>{label} <span aria-hidden="true">→</span></button>
 }
+Button.propTypes = { label: PropTypes.string, disabled: PropTypes.bool }

@@ -1,8 +1,8 @@
 
 const express = require('express');
-const bcrypt = require('bcryptjs');
+const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
-const { User } = require('../db');
+const { User, Account } = require('../db');
 const authMiddleware = require('../middleware/auth');
 
 const router = express.Router();
@@ -82,7 +82,7 @@ router.post("/signin", async (req, res) => {
 
         res.json({
             message: "Signin successful",
-            token: token
+            token, userId: user._id
         });
 
     } catch (error) {
@@ -126,10 +126,11 @@ router.put("/update", authMiddleware, async (req, res) => {
 
 //GET 
 
-router.get("/bulk" ,async (req ,res) =>{
+router.get("/bulk", authMiddleware, async (req ,res) =>{
   const filter = req.query.filter || "";
 
   const users = await User.find({
+    _id: { $ne: req.userId },
     $or:[
       {
         firstName :{

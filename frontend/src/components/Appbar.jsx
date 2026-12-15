@@ -1,25 +1,11 @@
-import { useNavigate } from "react-router-dom";
+import PropTypes from 'prop-types'
 
-export function Appbar(){
-    const navigate = useNavigate();
-
-    return (
-        <div className="shadow h-14 flex justify-between px-4">
-            <div className = "flex flex-col justify-center h-full ml-4 font-bold text-lg">
-                 Paytm
-            </div>
-
-            <div className ="flex">
-                <div className="flex flex-col justify-center h-full mr-4">
-                     Hello
-                </div>
-
-                <div className="rounded-full h-12 w-12 bg-slate-200 flex justify-center mt-1 mr-2">
-                    <div className="flex flex-col justify-center h-full text-xl">
-                        U
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
+export function Appbar({ username, logout }) {
+  return <header>
+    <div className="brand">pay<span>tm</span></div>
+    {username ? <div className="row"><span className="email">{username}</span>
+      <button className="link" onClick={logout}>Sign out</button></div>
+      : <span className="badge">Demo wallet</span>}
+  </header>
 }
+Appbar.propTypes = { username: PropTypes.string, logout: PropTypes.func }

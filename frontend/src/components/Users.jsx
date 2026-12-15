@@ -1,55 +1,22 @@
-import { useState } from "react";
+import { useState } from 'react'
+import PropTypes from 'prop-types'
 
 export function Users({ users, onSelect }) {
+  const [filter, setFilter] = useState('')
+  const matches = users.filter(user =>
+    [user.firstName, user.lastName, user.username].join(' ').toLowerCase().includes(filter.trim().toLowerCase())
+  )
 
-    const [filter, setFilter] = useState("");
-
-    const filteredUsers = users.filter(user =>
-        user.firstName.toLowerCase().includes(filter.toLowerCase())
-    );
-
-    return (
-        <div className="mt-6">
-
-            <div className="font-bold mt-6 text-lg">
-                Users
-            </div>
-
-            <input
-                type="text"
-                placeholder="Search users..."
-                className="w-full px-2 py-2 border rounded border-slate-200 mt-2"
-                onChange={(e) => setFilter(e.target.value)}
-            />
-
-            <div>
-                {filteredUsers.map(user => (
-                    <div
-                        key={user._id}
-                        className="flex justify-between mt-4"
-                    >
-
-                        <div className="flex">
-                            <div className="rounded-full h-10 w-10 bg-slate-200 flex justify-center items-center">
-                                {user.firstName[0].toUpperCase()}
-                            </div>
-
-                            <div className="flex flex-col justify-center ml-2">
-                                {user.firstName} {user.lastName}
-                            </div>
-                        </div>
-
-                        <button
-                            onClick={() => onSelect(user)}
-                            className="bg-black text-white px-4 py-2 rounded-md"
-                        >
-                            Send Money
-                        </button>
-
-                    </div>
-                ))}
-            </div>
-
-        </div>
-    );
+  return <section className="people panel">
+    <h2>Send money</h2>
+    <input type="search" aria-label="Search users" placeholder="Search by name or email"
+      value={filter} onChange={event => setFilter(event.target.value)} />
+    {matches.map(user => <div className="person row" key={user._id}>
+      <span className="avatar">{user.firstName[0]}{user.lastName[0]}</span>
+      <div className="details"><strong>{user.firstName} {user.lastName}</strong><small>{user.username}</small></div>
+      <button className="send" onClick={() => onSelect(user)}>Send →</button>
+    </div>)}
+    {!matches.length && <p>{users.length ? 'No matching users.' : 'No other accounts yet. Sign up with a second email to try a transfer.'}</p>}
+  </section>
 }
+Users.propTypes = { users: PropTypes.array, onSelect: PropTypes.func }
